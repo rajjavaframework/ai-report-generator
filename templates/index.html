@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+    
+    <div class="card">
+        <h1>🚀 AI Report Generator</h1>
+        <p>Create professional reports instantly</p>
+
+        <form method="POST" onsubmit="showLoading()">
+            
+            <input type="text" name="topic" placeholder="Enter report topic..." required>
+
+            <select name="type">
+                <option value="academic">📘 Academic</option>
+                <option value="business">💼 Business</option>
+            </select>
+
+            <button type="submit">Generate Report</button>
+        </form>
+
+        <div id="loading" class="hidden">
+            ⏳ Generating your report...
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
